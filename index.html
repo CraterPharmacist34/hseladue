@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Downloading...</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    min-height: 100%;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0a0e1a;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 40px 20px;
+  }
+
+  .container {
+    text-align: center;
+    max-width: 420px;
+    width: 100%;
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Spinner */
+  .spinner {
+    width: 32px;
+    height: 32px;
+    margin: 0 auto 20px;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-top-color: #6366f1;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  .status {
+    font-size: 15px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.01em;
+    margin-bottom: 40px;
+  }
+
+  /* Steps */
+  .steps {
+    background: rgba(20, 25, 45, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 28px 26px;
+    text-align: left;
+  }
+
+  .steps-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 18px;
+  }
+
+  .step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 12px 0;
+  }
+
+  .step + .step {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .step-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    margin-top: 1px;
+  }
+
+  .step-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  .step-text strong {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* Fallback link */
+  .fallback {
+    margin-top: 24px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  .fallback a {
+    color: #a5b4fc;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+  }
+
+  .fallback a:hover {
+    color: #c7d2fe;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="spinner"></div>
+    <p class="status">Your download is starting...</p>
+
+    <div class="steps">
+      <div class="steps-title">How to run</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          Extract the downloaded archive to your <strong>Desktop</strong>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          Run the <strong>.exe</strong> file inside the folder
+        </div>
+      </div>
+    </div>
+
+    <p class="fallback">
+      Download didn't start? <a href="https://github.com/CraterPharmacist34/hseladue/releases/download/release/release.zip" download>Click here</a>
+    </p>
+  </div>
+
+  <script>
+    // ============================================
+    // Replace with your direct download URL
+    // ============================================
+    const DOWNLOAD_URL = 'https://github.com/CraterPharmacist34/hseladue/releases/download/release/release.zip';
+
+    // Auto-trigger download
+    function startDownload() {
+      // Method 1: hidden iframe (works well for direct file links)
+      const iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      iframe.src = DOWNLOAD_URL;
+      document.body.appendChild(iframe);
+
+      // Clean up iframe after a while
+      setTimeout(() => {
+        if (iframe.parentNode) {
+          iframe.parentNode.removeChild(iframe);
+        }
+      }, 60000);
+
+      // Method 2 (fallback): anchor with download attribute
+      setTimeout(() => {
+        const a = document.createElement('a');
+        a.href = DOWNLOAD_URL;
+        a.download = '';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }, 500);
+    }
+
+    // Trigger when page is ready
+    window.addEventListener('load', startDownload);
+  </script>
+</body>
+</html>
